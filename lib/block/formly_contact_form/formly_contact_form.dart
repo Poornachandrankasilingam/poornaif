@@ -1,4 +1,5 @@
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
 class FormlyContactForm extends StatefulWidget {
@@ -9,9 +10,9 @@ class FormlyContactForm extends StatefulWidget {
 }
 
 class _FormlyContactFormState extends State<FormlyContactForm> {
-  final emailController = TextEditingController(text: 'johndoe@gmail.com');
+  final emailController = TextEditingController(text: 'poornachandran@gmail.com');
 
-  final nameController = TextEditingController(text: 'John Doe');
+  final nameController = TextEditingController(text: 'poorna');
 
   final contactNoController = TextEditingController(text: '1234567890');
 
@@ -31,7 +32,7 @@ class _FormlyContactFormState extends State<FormlyContactForm> {
     }
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(40),
         child: Column(
           spacing: 20,
           children: [
@@ -67,8 +68,22 @@ class _FormlyContactFormState extends State<FormlyContactForm> {
                 setState(() {
                   isLoading = true;
                 });
+               
+                final data ={
+                "fields": {
+                  "name": "string (required)",
+                  "email": "string (required)",
+                  "phone": "string (optional)",
+                  "subject": "string (optional)",
+                 "message": "string (required)"
+                  }
+                };
+                 final header={
+                  "x-formly-token":"a51f65ab1ddeddc98865bdc9a87c7957a73ddca343646597b07aa6b733020f27"
+                };
 
-                await Future.delayed(Duration(seconds: 2));
+                final res = await Dio().post("https://submitform-zywnsm5euq-uc.a.run.app/api/yzPD86MBIBkCJ3isqQL7",data: data,options: Options(headers:header),);
+                print(res);
                 setState(() {
                   isLoading = false;
                 });
